@@ -1,0 +1,39 @@
+[
+ {
+  "id": "skill-map",
+  "label": "Skill map",
+  "short": "Skill map",
+  "path": "skill-map/",
+  "dir": "skill-map",
+  "blurb": "The skills in the 2027_CL repo and the main flow that joins them. Click to drill in.",
+  "thumb": "assets/skill-map.png",
+  "nav": true,
+  "kind": "visual",
+  "skills": ".claude/skills",
+  "enrich": "tools/maps/skill-map/enrich.py"
+ },
+ {
+  "id": "mattpocock",
+  "label": "Matt Pocock map",
+  "short": "Matt Pocock",
+  "path": "mattpocock/",
+  "dir": "mattpocock",
+  "blurb": "Matt Pocock's 27 skills on the 6-stage SDLC layout, with the gaps marked.",
+  "thumb": "assets/mattpocock.png",
+  "nav": true,
+  "logo": "assets/logos/mattpocock.png",
+  "kind": "map"
+ },
+ {
+  "id": "pstack",
+  "label": "pstack map",
+  "short": "pstack",
+  "path": "pstack/",
+  "dir": "pstack",
+  "blurb": "pstack's 68 skills on the 6-stage SDLC layout, Plan to Maintain. Pan, zoom, click a skill.",
+  "thumb": "assets/pstack.png",
+  "nav": true,
+  "logo": "assets/logos/poteto.png",
+  "kind": "map"
+ }
+]

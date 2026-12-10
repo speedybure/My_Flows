@@ -1,0 +1,1927 @@
+{
+ "title": "2027_CL skill map",
+ "subtitle": "The skills in this repo and the main flow that joins them. Click a skill for details; double-click a stacked skill to open what it calls.",
+ "nodes": [
+  {
+   "id": "ask-matt",
+   "label": "/ask-matt",
+   "kind": "public",
+   "verbs": [],
+   "what": "Ask which skill or flow fits your situation. A router over the skills in this repo.",
+   "when": "",
+   "how": "You don't remember every skill, so ask."
+  },
+  {
+   "id": "ask-with-numbers",
+   "label": "/ask-with-numbers",
+   "kind": "public",
+   "verbs": [],
+   "what": "Use before asking the user any question about a rule that moves money: what a figure should be, whether an override or adjustment applies, how a component is credited, which bucket a deal lands in.",
+   "when": "Use before asking the user any question about a rule that moves money: what a figure should be, whether an override or adjustment applies, how a component is credited, which bucket a deal lands in. Builds the worked example from real data first, so the question carries real numbers. Also use when a terse user answer would otherwise settle a money rule.",
+   "how": "A money-rule question asked in the abstract produces a guess. The same question asked with a real row in it produces an answer. **The worked example is the question.**"
+  },
+  {
+   "id": "bughunter",
+   "label": "/bughunter",
+   "kind": "public",
+   "verbs": [],
+   "what": "Adversarial Hunter → Skeptic → Referee bug hunt on payout code, with every money finding proved on real data. When to run it: docs/agents/payroll-cycle.md.",
+   "when": "",
+   "how": "Hunt for bugs nobody has reported yet in the code that pays people. `/code-review` checks the diff against standards and spec; `/diagnosing-bugs` proves and fixes a bug already found. This skill finds them."
+  },
+  {
+   "id": "check-premise",
+   "label": "/check-premise",
+   "kind": "public",
+   "verbs": [],
+   "what": "Check a spec against the commission rules before any tickets.",
+   "when": "Use after /to-spec when the spec touches a paid figure: every decision and worked example must trace to a rule, and a fresh reviewer reads the rules and the spec cold to catch misreadings.",
+   "how": "Not a Pocock skill. Code review asks \"does the code match the spec?\" This asks the earlier question: \"does the spec match the rules?\" A correct build of a misread rule passes every other check."
+  },
+  {
+   "id": "code-review",
+   "label": "/code-review",
+   "kind": "public",
+   "verbs": [],
+   "what": "Review the changes since a fixed point (commit, branch, tag, or merge-base) along three axes: Standards (does the code follow this repo's documented coding standards?), Spec (does the code match what the originating issue/spec asked for?) and Evidence (do the tests pass, does each ticked criterion have a test that proves it, and how far is each other claim proved?). Runs Standards and Spec in parallel sub-agents, checks Evidence itself, and reports all three side by side.",
+   "when": "Use when the user wants to review a branch, a PR, work-in-progress changes, or asks to \\\"review since X\\\".",
+   "how": "Three-axis review of the changes since a fixed point the user supplies:"
+  },
+  {
+   "id": "codebase-design",
+   "label": "/codebase-design",
+   "kind": "public",
+   "verbs": [],
+   "what": "Shared vocabulary for designing deep modules.",
+   "when": "Use when the user wants to design or improve a module's interface, find deepening opportunities, decide where a seam goes, make code more testable or AI-navigable, or when another skill needs the deep-module vocabulary.",
+   "how": "Design **deep modules**: a lot of behaviour behind a small interface, placed at a clean seam, testable through that interface. Use this language and these principles wherever code is being designed or restructured. The aim is leverage for callers, locality for maintainers, and testability for everyone."
+  },
+  {
+   "id": "diagnosing-bugs",
+   "label": "/diagnosing-bugs",
+   "kind": "public",
+   "verbs": [],
+   "what": "Diagnosis loop for hard bugs and performance regressions.",
+   "when": "Use when the user says \"diagnose\"/\"debug this\", or reports something broken/throwing/failing/slow.",
+   "how": "A discipline for hard bugs. Skip phases only when explicitly justified."
+  },
+  {
+   "id": "domain-modeling",
+   "label": "/domain-modeling",
+   "kind": "public",
+   "verbs": [],
+   "what": "Build and sharpen a project's domain model.",
+   "when": "Use when discussing codebase terminology, writing or editing a GLOSSARY.md, or recording or editing an ADR.",
+   "how": "Actively build and sharpen the project's domain model as you design. This is the *active* discipline: challenging terms, inventing edge-case scenarios, and writing the glossary and decisions down the moment they crystallise. (Merely *reading* `GLOSSARY.md` for vocabulary is not this skill: that's a one-line habit any skill can do. This skill is for when you're changing the model, not just consuming it.)"
+  },
+  {
+   "id": "dream",
+   "label": "/dream",
+   "kind": "public",
+   "verbs": [
+    "run"
+   ],
+   "what": "Dreams over your Claude Code and Cowork chats like Anthropic's Managed Agents dreaming. Parallel Sonnet agents read recent chats, add new lessons to project memory, fix memories the chats proved wrong, keep MEMORY.md short and grouped, and propose lines for the global CLAUDE.md and a team vault. Each run builds one morning review page where you keep, revert or comment on every change, and your feedback teaches the next run. Run it in Claude Code (terminal or Code tab), which also reads local Cowork chats; inside Cowork, only cloud Cowork runs it, on the Claude.ai memory.",
+   "when": "Use when the user says /dream, \"dream\", \"run the dream\", \"consolidate my memory\", \"clean up memory from my chats\", \"set up dreaming\", \"schedule the dream\", or a scheduled task runs \"/dream run\".",
+   "how": "Read recent Claude Code chats, and local Cowork chats if the user opts in. Turn what they taught into memory. Show every change on one review page. Learn from the review."
+  },
+  {
+   "id": "dream:run",
+   "label": "/dream run",
+   "kind": "public",
+   "verbs": [],
+   "what": "Dreams over your Claude Code and Cowork chats like Anthropic's Managed Agents dreaming. Parallel Sonnet agents read recent chats, add new lessons to project memory, fix memories the chats proved wrong, keep MEMORY.md short and grouped, and propose lines for the global CLAUDE.md and a team vault. Each run builds one morning review page where you keep, revert or comment on every change, and your feedback teaches the next run. Run it in Claude Code (terminal or Code tab), which also reads local Cowork chats; inside Cowork, only cloud Cowork runs it, on the Claude.ai memory.",
+   "when": "Use when the user says /dream, \"dream\", \"run the dream\", \"consolidate my memory\", \"clean up memory from my chats\", \"set up dreaming\", \"schedule the dream\", or a scheduled task runs \"/dream run\".",
+   "how": "Read recent Claude Code chats, and local Cowork chats if the user opts in. Turn what they taught into memory. Show every change on one review page. Learn from the review."
+  },
+  {
+   "id": "grill-me",
+   "label": "/grill-me",
+   "kind": "public",
+   "verbs": [],
+   "what": "A relentless interview to sharpen a plan or design.",
+   "when": "",
+   "how": "Call the Skill tool with \"grilling\"."
+  },
+  {
+   "id": "grill-with-docs",
+   "label": "/grill-with-docs",
+   "kind": "public",
+   "verbs": [],
+   "what": "A relentless interview to sharpen a plan or design, which also creates docs (ADR's and glossary) as we go.",
+   "when": "",
+   "how": "First say back, in your own words, the user's goal and the problem, and wait for them to confirm or correct it. Then call the Skill tool twice, for \"grilling\" and \"domain-modeling\"."
+  },
+  {
+   "id": "grilling",
+   "label": "/grilling",
+   "kind": "public",
+   "verbs": [],
+   "what": "Grill the user relentlessly about a plan, decision, or idea.",
+   "when": "Use when the user wants to stress-test their thinking, or uses any 'grill' trigger phrases.",
+   "how": "Interview the user relentlessly until you reach a shared understanding. Map this as a **design tree**: every decision branches into the decisions that hang off it."
+  },
+  {
+   "id": "implement",
+   "label": "/implement",
+   "kind": "public",
+   "verbs": [],
+   "what": "Implement a piece of work based on a spec or set of tickets.",
+   "when": "",
+   "how": "Implement the work described by the user in the spec or tickets."
+  },
+  {
+   "id": "implement-spec",
+   "label": "/implement-spec",
+   "kind": "public",
+   "verbs": [],
+   "what": "Implement the result of /to-spec and /to-tickets in code.",
+   "when": "",
+   "how": "You have been provided a spec. This spec should have tickets associated with it, describing how to implement the spec."
+  },
+  {
+   "id": "improve-codebase-architecture",
+   "label": "/improve-codebase-architecture",
+   "kind": "public",
+   "verbs": [],
+   "what": "Scan a codebase for deepening opportunities, present them as a visual HTML report, then grill through whichever one you pick.",
+   "when": "",
+   "how": "Surface architectural friction and propose **deepening opportunities**: refactors that turn shallow modules into deep ones. The aim is testability and AI-navigability."
+  },
+  {
+   "id": "in-your-own-words",
+   "label": "/in-your-own-words",
+   "kind": "public",
+   "verbs": [],
+   "what": "Restate in your own words what you think the user's goals are and what problem they're trying to solve.",
+   "when": "Use for /in-your-own-words.",
+   "how": "Restate in your own words what you think the user's goals are and what problem they're trying to solve."
+  },
+  {
+   "id": "pr",
+   "label": "/pr",
+   "kind": "public",
+   "verbs": [],
+   "what": "Use when writing a PR body.",
+   "when": "Use when writing a PR body.",
+   "how": "Use this template for writing the PR body:"
+  },
+  {
+   "id": "prototype",
+   "label": "/prototype",
+   "kind": "public",
+   "verbs": [],
+   "what": "Build a throwaway prototype to answer a design question.",
+   "when": "Use when the user wants to sanity-check whether a state model or logic feels right, or explore what a UI should look like.",
+   "how": "A prototype is **throwaway code that answers a question**. The question decides the shape."
+  },
+  {
+   "id": "reframe",
+   "label": "/reframe",
+   "kind": "public",
+   "verbs": [],
+   "what": "Teach the expert words for what the operator is building, borrow words from neighboring fields that solved the same problem, then rewrite their description with them.",
+   "when": "Use when the user cannot name what they want built, or asks for the expert terms, before /grill-with-docs; or for /reframe.",
+   "how": "From Poteto's pstack (`cursor/plugins`, `pstack/skills/reframe`, commit eb55343). MIT License, Copyright (c) 2026 Lauren Tan. Local changes: Claude can offer it, the next sentence, and 5 to 8 terms in place of 8 to 12."
+  },
+  {
+   "id": "research",
+   "label": "/research",
+   "kind": "public",
+   "verbs": [],
+   "what": "Investigate a question against high-trust primary sources and capture the findings as a Markdown file in the repo.",
+   "when": "Use when the user wants a topic researched, docs or API facts gathered, or reading legwork delegated to a background agent.",
+   "how": "Spin up a **background agent** to do the research, so you keep working while it reads. Start it with a fresh context window."
+  },
+  {
+   "id": "retrocorrect",
+   "label": "/retrocorrect",
+   "kind": "public",
+   "verbs": [],
+   "what": "Session-end retrospective that turns a repeated mistake into a check that fails.",
+   "when": "Use at session end after code-review, when the user corrected the agent, after a hard bug fix, or on /retrocorrect.",
+   "how": "Retro plus correct: look back at one session, then change the **environment** (not the code under review) so the next agent cannot repeat its mistakes. Assume the next agent sees only the files it opens, copies the nearest example, and takes the shortest path that runs."
+  },
+  {
+   "id": "setup-matt-pocock-skills",
+   "label": "/setup-matt-pocock-skills",
+   "kind": "public",
+   "verbs": [],
+   "what": "Configure this repo for the engineering skills: set up its issue tracker, triage label vocabulary, and domain doc layout. Run once before first use of the other engineering skills.",
+   "when": "",
+   "how": "Scaffold the per-repo configuration that the engineering skills assume:"
+  },
+  {
+   "id": "tdd",
+   "label": "/tdd",
+   "kind": "public",
+   "verbs": [],
+   "what": "Test-driven development.",
+   "when": "Use when the user wants to build features or fix bugs test-first, mentions \"red-green-refactor\", or wants integration tests.",
+   "how": "TDD is the red → green loop. This skill is the reference that makes that loop produce tests worth keeping: what a good test is, where tests go, the anti-patterns, and the rules of the loop. Every section applies on every cycle: consult them before and during the loop, not after."
+  },
+  {
+   "id": "teach",
+   "label": "/teach",
+   "kind": "public",
+   "verbs": [],
+   "what": "Teach the user a new skill or concept, within this workspace.",
+   "when": "",
+   "how": "The user has asked you to teach them something. This is a stateful request - they intend to learn the topic over multiple sessions."
+  },
+  {
+   "id": "thehandoff",
+   "label": "/thehandoff",
+   "kind": "public",
+   "verbs": [],
+   "what": "Compact the current conversation into a handoff document for another agent to pick up.",
+   "when": "",
+   "how": "Write a handoff document summarising the current conversation so a fresh agent can continue the work. Save to the temporary directory of the user's OS (`$TMPDIR`, else `/tmp`; `%TEMP%` on Windows) - not the current workspace."
+  },
+  {
+   "id": "to-questionnaire",
+   "label": "/to-questionnaire",
+   "kind": "public",
+   "verbs": [],
+   "what": "Turn a decision you can't fully answer into a questionnaire for someone else to fill in.",
+   "when": "",
+   "how": "Turn something the user can't answer alone into a **questionnaire**: a Markdown document they hand to one person to fill in async, or fill out together over a meeting. The recipient holds knowledge the user lacks; the questionnaire pulls it out of them."
+  },
+  {
+   "id": "to-spec",
+   "label": "/to-spec",
+   "kind": "public",
+   "verbs": [],
+   "what": "Turn the current conversation into a spec and publish it to the project issue tracker: no interview, just synthesis of what you've already discussed.",
+   "when": "",
+   "how": "This skill takes the current conversation context and codebase understanding and produces a spec. Do NOT interview the user; just synthesize what you already know."
+  },
+  {
+   "id": "to-tickets",
+   "label": "/to-tickets",
+   "kind": "public",
+   "verbs": [],
+   "what": "Break a plan, spec, or the current conversation into a set of tracer-bullet tickets, each declaring its blocking edges, published to the configured tracker (edges as text in one file per ticket locally, or native blocking links on a real tracker).",
+   "when": "",
+   "how": "Break a plan, spec, or conversation into a set of **tickets**: tracer-bullet vertical slices, each declaring the tickets that **block** it."
+  },
+  {
+   "id": "triage",
+   "label": "/triage",
+   "kind": "public",
+   "verbs": [],
+   "what": "Move issues and external PRs through a state machine of triage roles, categorise, verify, grill if needed, and write agent-ready briefs.",
+   "when": "",
+   "how": "Move issues on the project issue tracker through a small state machine of triage roles."
+  },
+  {
+   "id": "visual",
+   "label": "/visual",
+   "kind": "public",
+   "verbs": [
+    "recap",
+    "plan",
+    "map"
+   ],
+   "what": "Turn the current work into one polished, self-contained HTML visual page — a recap of a branch's changes, a plan, a map of a folder, endpoint set, or architecture, or an interactive drill-down map of a skill pack or system (zoom, pan, click a node for details, double-click to open its inner view).",
+   "when": "Use when the user runs /visual or asks to visualise, picture, or visually recap a branch, PR, diff, plan, or part of a codebase, or to map a skill pack, its lanes, scripts, and hooks.",
+   "how": "One command, one page. You write a `data.json`; `scripts/visual.py render` injects it into `assets/template.html`, which draws everything inline (SVG diagrams, file map, diffs) with no build step and no runtime CDN. Paths below are relative to this skill's folder; run the script from inside the project being visualised."
+  },
+  {
+   "id": "visual:recap",
+   "label": "/visual recap",
+   "kind": "public",
+   "verbs": [],
+   "what": "Turn the current work into one polished, self-contained HTML visual page — a recap of a branch's changes, a plan, a map of a folder, endpoint set, or architecture, or an interactive drill-down map of a skill pack or system (zoom, pan, click a node for details, double-click to open its inner view).",
+   "when": "Use when the user runs /visual or asks to visualise, picture, or visually recap a branch, PR, diff, plan, or part of a codebase, or to map a skill pack, its lanes, scripts, and hooks.",
+   "how": "One command, one page. You write a `data.json`; `scripts/visual.py render` injects it into `assets/template.html`, which draws everything inline (SVG diagrams, file map, diffs) with no build step and no runtime CDN. Paths below are relative to this skill's folder; run the script from inside the project being visualised."
+  },
+  {
+   "id": "visual:plan",
+   "label": "/visual plan",
+   "kind": "public",
+   "verbs": [],
+   "what": "Turn the current work into one polished, self-contained HTML visual page — a recap of a branch's changes, a plan, a map of a folder, endpoint set, or architecture, or an interactive drill-down map of a skill pack or system (zoom, pan, click a node for details, double-click to open its inner view).",
+   "when": "Use when the user runs /visual or asks to visualise, picture, or visually recap a branch, PR, diff, plan, or part of a codebase, or to map a skill pack, its lanes, scripts, and hooks.",
+   "how": "One command, one page. You write a `data.json`; `scripts/visual.py render` injects it into `assets/template.html`, which draws everything inline (SVG diagrams, file map, diffs) with no build step and no runtime CDN. Paths below are relative to this skill's folder; run the script from inside the project being visualised."
+  },
+  {
+   "id": "visual:map",
+   "label": "/visual map",
+   "kind": "public",
+   "verbs": [],
+   "what": "Turn the current work into one polished, self-contained HTML visual page — a recap of a branch's changes, a plan, a map of a folder, endpoint set, or architecture, or an interactive drill-down map of a skill pack or system (zoom, pan, click a node for details, double-click to open its inner view).",
+   "when": "Use when the user runs /visual or asks to visualise, picture, or visually recap a branch, PR, diff, plan, or part of a codebase, or to map a skill pack, its lanes, scripts, and hooks.",
+   "how": "One command, one page. You write a `data.json`; `scripts/visual.py render` injects it into `assets/template.html`, which draws everything inline (SVG diagrams, file map, diffs) with no build step and no runtime CDN. Paths below are relative to this skill's folder; run the script from inside the project being visualised."
+  },
+  {
+   "id": "wait-what",
+   "label": "/wait-what",
+   "kind": "public",
+   "verbs": [],
+   "what": "Re-pitch your last message when it did not land: the user says they are lost, confused or do not follow, or asks what you mean.",
+   "when": "",
+   "how": "Wait, I don't understand where you've got to here. Re-pitch that: give me a little bit of context, talk in ASD-STE100 Simplified Technical English, and use the ubiquitous language from `GLOSSARY.md` (follow `GLOSSARY-MAP.md` to the right one if the repo has more than one)."
+  },
+  {
+   "id": "wayfinder",
+   "label": "/wayfinder",
+   "kind": "public",
+   "verbs": [],
+   "what": "Plan a huge chunk of work (more than one agent session can hold) as a shared map of decision tickets on your issue tracker, and resolve them one at a time until the way to the destination is clear.",
+   "when": "",
+   "how": "A loose idea has arrived, too big for one agent session, and wrapped in fog: the way from here to the **destination** isn't visible yet. Wayfinding is about finding that way, not charging at the destination. This skill charts the way as a **shared map** on the repo's issue tracker, then works its **decision tickets** (questions whose resolution is a decision, not slices of a build to execute) one at a time until the route is clear."
+  },
+  {
+   "id": "wizard",
+   "label": "/wizard",
+   "kind": "public",
+   "verbs": [],
+   "what": "Generate an interactive bash wizard that walks a human through steps only they can perform.",
+   "when": "Use when provisioning infrastructure, setting up credentials or CI secrets, walking an unfamiliar third-party dashboard, or running a one-off migration or cutover. Don't invoke this for steps the agent can perform itself.",
+   "how": "A **wizard** is a bash script that walks a human, step by step, through a manual procedure that's tedious to do by hand and tedious to re-explain to an AI every time. It opens each URL, says exactly what to click and copy, captures the values, writes them where they belong (`.env`, GitHub secrets), confirms at every stage, and shows how many stages are left. It might configure third-party services, run a one-off migration, or move the project from one state to another."
+  },
+  {
+   "id": "writing-for-agents",
+   "label": "/writing-for-agents",
+   "kind": "public",
+   "verbs": [],
+   "what": "Writing documents for agents.",
+   "when": "Use when creating or editing skills, or modifying AGENTS.md or CLAUDE.md.",
+   "how": "Reference for writing any document an agent consumes: a skill, an `AGENTS.md` / `CLAUDE.md`, a doc reached by a pointer. The packaging differs; the writing does not: the same levers make each one predictable, since the agent takes the same _process_ every run rather than producing the same output."
+  },
+  {
+   "id": "script:hitl-loop.template.sh",
+   "label": "hitl-loop.template.sh",
+   "kind": "script",
+   "verbs": [],
+   "what": "",
+   "when": "Run by diagnosing-bugs",
+   "how": "------------------------------------------------------"
+  },
+  {
+   "id": "script:visual.py",
+   "label": "visual.py",
+   "kind": "script",
+   "verbs": [],
+   "what": "",
+   "when": "Run by visual",
+   "how": "---- hunks ----------"
+  }
+ ],
+ "edges": [
+  {
+   "from": "dream",
+   "to": "dream:run",
+   "label": "verb",
+   "when": ""
+  },
+  {
+   "from": "visual",
+   "to": "visual:recap",
+   "label": "verb",
+   "when": ""
+  },
+  {
+   "from": "visual",
+   "to": "visual:plan",
+   "label": "verb",
+   "when": ""
+  },
+  {
+   "from": "visual",
+   "to": "visual:map",
+   "label": "verb",
+   "when": ""
+  },
+  {
+   "from": "ask-matt",
+   "to": "bughunter",
+   "label": "invokes",
+   "when": ""
+  },
+  {
+   "from": "ask-matt",
+   "to": "check-premise",
+   "label": "invokes",
+   "when": ""
+  },
+  {
+   "from": "ask-matt",
+   "to": "code-review",
+   "label": "invokes",
+   "when": ""
+  },
+  {
+   "from": "ask-matt",
+   "to": "codebase-design",
+   "label": "invokes",
+   "when": ""
+  },
+  {
+   "from": "ask-matt",
+   "to": "diagnosing-bugs",
+   "label": "invokes",
+   "when": ""
+  },
+  {
+   "from": "ask-matt",
+   "to": "domain-modeling",
+   "label": "invokes",
+   "when": ""
+  },
+  {
+   "from": "ask-matt",
+   "to": "grill-me",
+   "label": "invokes",
+   "when": ""
+  },
+  {
+   "from": "ask-matt",
+   "to": "grill-with-docs",
+   "label": "invokes",
+   "when": ""
+  },
+  {
+   "from": "ask-matt",
+   "to": "grilling",
+   "label": "invokes",
+   "when": ""
+  },
+  {
+   "from": "ask-matt",
+   "to": "implement",
+   "label": "invokes",
+   "when": ""
+  },
+  {
+   "from": "ask-matt",
+   "to": "implement-spec",
+   "label": "invokes",
+   "when": ""
+  },
+  {
+   "from": "ask-matt",
+   "to": "improve-codebase-architecture",
+   "label": "invokes",
+   "when": ""
+  },
+  {
+   "from": "ask-matt",
+   "to": "pr",
+   "label": "invokes",
+   "when": ""
+  },
+  {
+   "from": "ask-matt",
+   "to": "prototype",
+   "label": "invokes",
+   "when": ""
+  },
+  {
+   "from": "ask-matt",
+   "to": "reframe",
+   "label": "invokes",
+   "when": ""
+  },
+  {
+   "from": "ask-matt",
+   "to": "research",
+   "label": "invokes",
+   "when": ""
+  },
+  {
+   "from": "ask-matt",
+   "to": "retrocorrect",
+   "label": "invokes",
+   "when": ""
+  },
+  {
+   "from": "ask-matt",
+   "to": "setup-matt-pocock-skills",
+   "label": "invokes",
+   "when": ""
+  },
+  {
+   "from": "ask-matt",
+   "to": "tdd",
+   "label": "invokes",
+   "when": ""
+  },
+  {
+   "from": "ask-matt",
+   "to": "teach",
+   "label": "invokes",
+   "when": ""
+  },
+  {
+   "from": "ask-matt",
+   "to": "thehandoff",
+   "label": "invokes",
+   "when": ""
+  },
+  {
+   "from": "ask-matt",
+   "to": "to-questionnaire",
+   "label": "invokes",
+   "when": ""
+  },
+  {
+   "from": "ask-matt",
+   "to": "to-spec",
+   "label": "invokes",
+   "when": ""
+  },
+  {
+   "from": "ask-matt",
+   "to": "to-tickets",
+   "label": "invokes",
+   "when": ""
+  },
+  {
+   "from": "ask-matt",
+   "to": "triage",
+   "label": "invokes",
+   "when": ""
+  },
+  {
+   "from": "ask-matt",
+   "to": "wait-what",
+   "label": "invokes",
+   "when": ""
+  },
+  {
+   "from": "ask-matt",
+   "to": "wayfinder",
+   "label": "invokes",
+   "when": ""
+  },
+  {
+   "from": "ask-matt",
+   "to": "wizard",
+   "label": "invokes",
+   "when": ""
+  },
+  {
+   "from": "ask-matt",
+   "to": "writing-for-agents",
+   "label": "invokes",
+   "when": ""
+  },
+  {
+   "from": "bughunter",
+   "to": "code-review",
+   "label": "invokes",
+   "when": ""
+  },
+  {
+   "from": "bughunter",
+   "to": "diagnosing-bugs",
+   "label": "invokes",
+   "when": ""
+  },
+  {
+   "from": "check-premise",
+   "to": "domain-modeling",
+   "label": "invokes",
+   "when": ""
+  },
+  {
+   "from": "check-premise",
+   "to": "to-spec",
+   "label": "invokes",
+   "when": ""
+  },
+  {
+   "from": "check-premise",
+   "to": "to-tickets",
+   "label": "invokes",
+   "when": ""
+  },
+  {
+   "from": "code-review",
+   "to": "setup-matt-pocock-skills",
+   "label": "invokes",
+   "when": ""
+  },
+  {
+   "from": "diagnosing-bugs",
+   "to": "bughunter",
+   "label": "invokes",
+   "when": ""
+  },
+  {
+   "from": "diagnosing-bugs",
+   "to": "script:hitl-loop.template.sh",
+   "label": "runs",
+   "when": ""
+  },
+  {
+   "from": "implement-spec",
+   "to": "code-review",
+   "label": "invokes",
+   "when": ""
+  },
+  {
+   "from": "implement-spec",
+   "to": "setup-matt-pocock-skills",
+   "label": "invokes",
+   "when": ""
+  },
+  {
+   "from": "implement-spec",
+   "to": "tdd",
+   "label": "invokes",
+   "when": ""
+  },
+  {
+   "from": "improve-codebase-architecture",
+   "to": "codebase-design",
+   "label": "invokes",
+   "when": ""
+  },
+  {
+   "from": "retrocorrect",
+   "to": "code-review",
+   "label": "invokes",
+   "when": ""
+  },
+  {
+   "from": "retrocorrect",
+   "to": "implement",
+   "label": "invokes",
+   "when": ""
+  },
+  {
+   "from": "retrocorrect",
+   "to": "writing-for-agents",
+   "label": "invokes",
+   "when": ""
+  },
+  {
+   "from": "setup-matt-pocock-skills",
+   "to": "to-spec",
+   "label": "invokes",
+   "when": ""
+  },
+  {
+   "from": "setup-matt-pocock-skills",
+   "to": "to-tickets",
+   "label": "invokes",
+   "when": ""
+  },
+  {
+   "from": "setup-matt-pocock-skills",
+   "to": "triage",
+   "label": "invokes",
+   "when": ""
+  },
+  {
+   "from": "tdd",
+   "to": "code-review",
+   "label": "invokes",
+   "when": ""
+  },
+  {
+   "from": "to-spec",
+   "to": "setup-matt-pocock-skills",
+   "label": "invokes",
+   "when": ""
+  },
+  {
+   "from": "to-tickets",
+   "to": "implement-spec",
+   "label": "invokes",
+   "when": ""
+  },
+  {
+   "from": "to-tickets",
+   "to": "setup-matt-pocock-skills",
+   "label": "invokes",
+   "when": ""
+  },
+  {
+   "from": "triage",
+   "to": "setup-matt-pocock-skills",
+   "label": "invokes",
+   "when": ""
+  },
+  {
+   "from": "visual",
+   "to": "script:visual.py",
+   "label": "runs",
+   "when": ""
+  },
+  {
+   "from": "wayfinder",
+   "to": "grilling",
+   "label": "invokes",
+   "when": ""
+  },
+  {
+   "from": "wayfinder",
+   "to": "prototype",
+   "label": "invokes",
+   "when": ""
+  },
+  {
+   "from": "wayfinder",
+   "to": "research",
+   "label": "invokes",
+   "when": ""
+  },
+  {
+   "from": "wayfinder",
+   "to": "setup-matt-pocock-skills",
+   "label": "invokes",
+   "when": ""
+  }
+ ],
+ "views": [
+  {
+   "id": "main-flow",
+   "parent": null,
+   "title": "Main flow: idea to ship",
+   "caption": "Blue: shape the idea. Green: plan. Grey: build. Orange: check. Yellow: learn. Bugs, issues and huge efforts join from below.",
+   "nodeIds": [
+    "reframe",
+    "grill-with-docs",
+    "prototype",
+    "to-spec",
+    "check-premise",
+    "to-tickets",
+    "implement",
+    "implement-spec",
+    "code-review",
+    "verify",
+    "retrocorrect",
+    "triage",
+    "diagnosing-bugs",
+    "bughunter",
+    "wayfinder"
+   ],
+   "nodes": [
+    {
+     "id": "verify",
+     "label": "verify",
+     "kind": "step",
+     "change": "planned",
+     "what": "Run the change for real and look at the result. Say VERIFIED, NOT VERIFIED or INCONCLUSIVE.",
+     "when": "After code-review passes. Done by hand for now; a verify skill is planned in BUILD-IDEAS.md.",
+     "how": "When the change alters an output, run the old and the new code with the same command and data, and compare the raw outputs. Save that command as a script in the change."
+    }
+   ],
+   "edges": [
+    {
+     "from": "reframe",
+     "to": "grill-with-docs",
+     "label": "goal named",
+     "when": "when you could not name the goal"
+    },
+    {
+     "from": "grill-with-docs",
+     "to": "prototype",
+     "label": "needs a runnable answer",
+     "when": "out and back through /thehandoff"
+    },
+    {
+     "from": "grill-with-docs",
+     "to": "to-spec",
+     "label": "multi-session build",
+     "when": ""
+    },
+    {
+     "from": "grill-with-docs",
+     "to": "implement",
+     "label": "fits one session",
+     "when": ""
+    },
+    {
+     "from": "to-spec",
+     "to": "check-premise",
+     "label": "touches a paid figure",
+     "when": ""
+    },
+    {
+     "from": "to-spec",
+     "to": "to-tickets",
+     "label": "no paid figure",
+     "when": ""
+    },
+    {
+     "from": "check-premise",
+     "to": "to-tickets",
+     "label": "premise holds",
+     "when": ""
+    },
+    {
+     "from": "to-tickets",
+     "to": "implement",
+     "label": "one ticket at a time",
+     "when": "a loop: /clear between tickets"
+    },
+    {
+     "from": "to-tickets",
+     "to": "implement-spec",
+     "label": "whole spec at once",
+     "when": "a graph: parallel implementers, one integration branch"
+    },
+    {
+     "from": "implement",
+     "to": "code-review",
+     "label": "per ticket",
+     "when": ""
+    },
+    {
+     "from": "implement-spec",
+     "to": "code-review",
+     "label": "one review",
+     "when": ""
+    },
+    {
+     "from": "code-review",
+     "to": "verify",
+     "label": "review passed",
+     "when": ""
+    },
+    {
+     "from": "verify",
+     "to": "retrocorrect",
+     "label": "run checked",
+     "when": ""
+    },
+    {
+     "from": "triage",
+     "to": "implement",
+     "label": "agent-ready issue",
+     "when": ""
+    },
+    {
+     "from": "bughunter",
+     "to": "diagnosing-bugs",
+     "label": "confirmed bug",
+     "when": ""
+    },
+    {
+     "from": "diagnosing-bugs",
+     "to": "retrocorrect",
+     "label": "after the fix",
+     "when": ""
+    },
+    {
+     "from": "wayfinder",
+     "to": "to-spec",
+     "label": "map cleared",
+     "when": ""
+    }
+   ],
+   "layout": {
+    "reframe": [
+     0,
+     0
+    ],
+    "grill-with-docs": [
+     1,
+     0
+    ],
+    "prototype": [
+     2,
+     1
+    ],
+    "to-spec": [
+     3,
+     0
+    ],
+    "check-premise": [
+     4,
+     0
+    ],
+    "to-tickets": [
+     5,
+     0
+    ],
+    "implement": [
+     6,
+     0
+    ],
+    "implement-spec": [
+     6,
+     1
+    ],
+    "code-review": [
+     7,
+     0
+    ],
+    "verify": [
+     8,
+     0
+    ],
+    "retrocorrect": [
+     9,
+     0
+    ],
+    "wayfinder": [
+     2,
+     2
+    ],
+    "triage": [
+     5,
+     2
+    ],
+    "bughunter": [
+     7,
+     2
+    ],
+    "diagnosing-bugs": [
+     8,
+     2
+    ]
+   },
+   "nodeOverrides": {
+    "grill-with-docs": {
+     "emphasis": true
+    },
+    "to-spec": {
+     "emphasis": true
+    },
+    "to-tickets": {
+     "emphasis": true
+    },
+    "implement": {
+     "emphasis": true
+    },
+    "code-review": {
+     "emphasis": true
+    },
+    "retrocorrect": {
+     "emphasis": true
+    }
+   }
+  },
+  {
+   "id": "all-skills",
+   "parent": "main-flow",
+   "title": "All skills",
+   "nodeIds": [
+    "ask-matt",
+    "ask-with-numbers",
+    "bughunter",
+    "check-premise",
+    "code-review",
+    "codebase-design",
+    "diagnosing-bugs",
+    "domain-modeling",
+    "dream",
+    "grill-me",
+    "grill-with-docs",
+    "grilling",
+    "implement",
+    "implement-spec",
+    "improve-codebase-architecture",
+    "in-your-own-words",
+    "pr",
+    "prototype",
+    "reframe",
+    "research",
+    "retrocorrect",
+    "setup-matt-pocock-skills",
+    "tdd",
+    "teach",
+    "thehandoff",
+    "to-questionnaire",
+    "to-spec",
+    "to-tickets",
+    "triage",
+    "visual",
+    "wait-what",
+    "wayfinder",
+    "wizard",
+    "writing-for-agents"
+   ],
+   "edges": [
+    {
+     "from": "ask-matt",
+     "to": "bughunter",
+     "label": "invokes",
+     "when": ""
+    },
+    {
+     "from": "ask-matt",
+     "to": "check-premise",
+     "label": "invokes",
+     "when": ""
+    },
+    {
+     "from": "ask-matt",
+     "to": "code-review",
+     "label": "invokes",
+     "when": ""
+    },
+    {
+     "from": "ask-matt",
+     "to": "codebase-design",
+     "label": "invokes",
+     "when": ""
+    },
+    {
+     "from": "ask-matt",
+     "to": "diagnosing-bugs",
+     "label": "invokes",
+     "when": ""
+    },
+    {
+     "from": "ask-matt",
+     "to": "domain-modeling",
+     "label": "invokes",
+     "when": ""
+    },
+    {
+     "from": "ask-matt",
+     "to": "grill-me",
+     "label": "invokes",
+     "when": ""
+    },
+    {
+     "from": "ask-matt",
+     "to": "grill-with-docs",
+     "label": "invokes",
+     "when": ""
+    },
+    {
+     "from": "ask-matt",
+     "to": "grilling",
+     "label": "invokes",
+     "when": ""
+    },
+    {
+     "from": "ask-matt",
+     "to": "implement",
+     "label": "invokes",
+     "when": ""
+    },
+    {
+     "from": "ask-matt",
+     "to": "implement-spec",
+     "label": "invokes",
+     "when": ""
+    },
+    {
+     "from": "ask-matt",
+     "to": "improve-codebase-architecture",
+     "label": "invokes",
+     "when": ""
+    },
+    {
+     "from": "ask-matt",
+     "to": "pr",
+     "label": "invokes",
+     "when": ""
+    },
+    {
+     "from": "ask-matt",
+     "to": "prototype",
+     "label": "invokes",
+     "when": ""
+    },
+    {
+     "from": "ask-matt",
+     "to": "reframe",
+     "label": "invokes",
+     "when": ""
+    },
+    {
+     "from": "ask-matt",
+     "to": "research",
+     "label": "invokes",
+     "when": ""
+    },
+    {
+     "from": "ask-matt",
+     "to": "retrocorrect",
+     "label": "invokes",
+     "when": ""
+    },
+    {
+     "from": "ask-matt",
+     "to": "setup-matt-pocock-skills",
+     "label": "invokes",
+     "when": ""
+    },
+    {
+     "from": "ask-matt",
+     "to": "tdd",
+     "label": "invokes",
+     "when": ""
+    },
+    {
+     "from": "ask-matt",
+     "to": "teach",
+     "label": "invokes",
+     "when": ""
+    },
+    {
+     "from": "ask-matt",
+     "to": "thehandoff",
+     "label": "invokes",
+     "when": ""
+    },
+    {
+     "from": "ask-matt",
+     "to": "to-questionnaire",
+     "label": "invokes",
+     "when": ""
+    },
+    {
+     "from": "ask-matt",
+     "to": "to-spec",
+     "label": "invokes",
+     "when": ""
+    },
+    {
+     "from": "ask-matt",
+     "to": "to-tickets",
+     "label": "invokes",
+     "when": ""
+    },
+    {
+     "from": "ask-matt",
+     "to": "triage",
+     "label": "invokes",
+     "when": ""
+    },
+    {
+     "from": "ask-matt",
+     "to": "wait-what",
+     "label": "invokes",
+     "when": ""
+    },
+    {
+     "from": "ask-matt",
+     "to": "wayfinder",
+     "label": "invokes",
+     "when": ""
+    },
+    {
+     "from": "ask-matt",
+     "to": "wizard",
+     "label": "invokes",
+     "when": ""
+    },
+    {
+     "from": "ask-matt",
+     "to": "writing-for-agents",
+     "label": "invokes",
+     "when": ""
+    },
+    {
+     "from": "bughunter",
+     "to": "code-review",
+     "label": "invokes",
+     "when": ""
+    },
+    {
+     "from": "bughunter",
+     "to": "diagnosing-bugs",
+     "label": "invokes",
+     "when": ""
+    },
+    {
+     "from": "check-premise",
+     "to": "domain-modeling",
+     "label": "invokes",
+     "when": ""
+    },
+    {
+     "from": "check-premise",
+     "to": "to-spec",
+     "label": "invokes",
+     "when": ""
+    },
+    {
+     "from": "check-premise",
+     "to": "to-tickets",
+     "label": "invokes",
+     "when": ""
+    },
+    {
+     "from": "code-review",
+     "to": "setup-matt-pocock-skills",
+     "label": "invokes",
+     "when": ""
+    },
+    {
+     "from": "diagnosing-bugs",
+     "to": "bughunter",
+     "label": "invokes",
+     "when": ""
+    },
+    {
+     "from": "implement-spec",
+     "to": "code-review",
+     "label": "invokes",
+     "when": ""
+    },
+    {
+     "from": "implement-spec",
+     "to": "setup-matt-pocock-skills",
+     "label": "invokes",
+     "when": ""
+    },
+    {
+     "from": "implement-spec",
+     "to": "tdd",
+     "label": "invokes",
+     "when": ""
+    },
+    {
+     "from": "improve-codebase-architecture",
+     "to": "codebase-design",
+     "label": "invokes",
+     "when": ""
+    },
+    {
+     "from": "retrocorrect",
+     "to": "code-review",
+     "label": "invokes",
+     "when": ""
+    },
+    {
+     "from": "retrocorrect",
+     "to": "implement",
+     "label": "invokes",
+     "when": ""
+    },
+    {
+     "from": "retrocorrect",
+     "to": "writing-for-agents",
+     "label": "invokes",
+     "when": ""
+    },
+    {
+     "from": "setup-matt-pocock-skills",
+     "to": "to-spec",
+     "label": "invokes",
+     "when": ""
+    },
+    {
+     "from": "setup-matt-pocock-skills",
+     "to": "to-tickets",
+     "label": "invokes",
+     "when": ""
+    },
+    {
+     "from": "setup-matt-pocock-skills",
+     "to": "triage",
+     "label": "invokes",
+     "when": ""
+    },
+    {
+     "from": "tdd",
+     "to": "code-review",
+     "label": "invokes",
+     "when": ""
+    },
+    {
+     "from": "to-spec",
+     "to": "setup-matt-pocock-skills",
+     "label": "invokes",
+     "when": ""
+    },
+    {
+     "from": "to-tickets",
+     "to": "implement-spec",
+     "label": "invokes",
+     "when": ""
+    },
+    {
+     "from": "to-tickets",
+     "to": "setup-matt-pocock-skills",
+     "label": "invokes",
+     "when": ""
+    },
+    {
+     "from": "triage",
+     "to": "setup-matt-pocock-skills",
+     "label": "invokes",
+     "when": ""
+    },
+    {
+     "from": "wayfinder",
+     "to": "grilling",
+     "label": "invokes",
+     "when": ""
+    },
+    {
+     "from": "wayfinder",
+     "to": "prototype",
+     "label": "invokes",
+     "when": ""
+    },
+    {
+     "from": "wayfinder",
+     "to": "research",
+     "label": "invokes",
+     "when": ""
+    },
+    {
+     "from": "wayfinder",
+     "to": "setup-matt-pocock-skills",
+     "label": "invokes",
+     "when": ""
+    }
+   ],
+   "caption": "Every skill in .claude/skills and what it calls."
+  },
+  {
+   "id": "ask-matt",
+   "parent": "main-flow",
+   "title": "/ask-matt",
+   "nodeIds": [
+    "ask-matt",
+    "bughunter",
+    "check-premise",
+    "code-review",
+    "codebase-design",
+    "diagnosing-bugs",
+    "domain-modeling",
+    "grill-me",
+    "grill-with-docs",
+    "grilling",
+    "implement",
+    "implement-spec",
+    "improve-codebase-architecture",
+    "pr",
+    "prototype",
+    "reframe",
+    "research",
+    "retrocorrect",
+    "setup-matt-pocock-skills",
+    "tdd",
+    "teach",
+    "thehandoff",
+    "to-questionnaire",
+    "to-spec",
+    "to-tickets",
+    "triage",
+    "wait-what",
+    "wayfinder",
+    "wizard",
+    "writing-for-agents"
+   ],
+   "edges": [
+    {
+     "from": "ask-matt",
+     "to": "bughunter",
+     "label": "invokes",
+     "when": ""
+    },
+    {
+     "from": "ask-matt",
+     "to": "check-premise",
+     "label": "invokes",
+     "when": ""
+    },
+    {
+     "from": "ask-matt",
+     "to": "code-review",
+     "label": "invokes",
+     "when": ""
+    },
+    {
+     "from": "ask-matt",
+     "to": "codebase-design",
+     "label": "invokes",
+     "when": ""
+    },
+    {
+     "from": "ask-matt",
+     "to": "diagnosing-bugs",
+     "label": "invokes",
+     "when": ""
+    },
+    {
+     "from": "ask-matt",
+     "to": "domain-modeling",
+     "label": "invokes",
+     "when": ""
+    },
+    {
+     "from": "ask-matt",
+     "to": "grill-me",
+     "label": "invokes",
+     "when": ""
+    },
+    {
+     "from": "ask-matt",
+     "to": "grill-with-docs",
+     "label": "invokes",
+     "when": ""
+    },
+    {
+     "from": "ask-matt",
+     "to": "grilling",
+     "label": "invokes",
+     "when": ""
+    },
+    {
+     "from": "ask-matt",
+     "to": "implement",
+     "label": "invokes",
+     "when": ""
+    },
+    {
+     "from": "ask-matt",
+     "to": "implement-spec",
+     "label": "invokes",
+     "when": ""
+    },
+    {
+     "from": "ask-matt",
+     "to": "improve-codebase-architecture",
+     "label": "invokes",
+     "when": ""
+    },
+    {
+     "from": "ask-matt",
+     "to": "pr",
+     "label": "invokes",
+     "when": ""
+    },
+    {
+     "from": "ask-matt",
+     "to": "prototype",
+     "label": "invokes",
+     "when": ""
+    },
+    {
+     "from": "ask-matt",
+     "to": "reframe",
+     "label": "invokes",
+     "when": ""
+    },
+    {
+     "from": "ask-matt",
+     "to": "research",
+     "label": "invokes",
+     "when": ""
+    },
+    {
+     "from": "ask-matt",
+     "to": "retrocorrect",
+     "label": "invokes",
+     "when": ""
+    },
+    {
+     "from": "ask-matt",
+     "to": "setup-matt-pocock-skills",
+     "label": "invokes",
+     "when": ""
+    },
+    {
+     "from": "ask-matt",
+     "to": "tdd",
+     "label": "invokes",
+     "when": ""
+    },
+    {
+     "from": "ask-matt",
+     "to": "teach",
+     "label": "invokes",
+     "when": ""
+    },
+    {
+     "from": "ask-matt",
+     "to": "thehandoff",
+     "label": "invokes",
+     "when": ""
+    },
+    {
+     "from": "ask-matt",
+     "to": "to-questionnaire",
+     "label": "invokes",
+     "when": ""
+    },
+    {
+     "from": "ask-matt",
+     "to": "to-spec",
+     "label": "invokes",
+     "when": ""
+    },
+    {
+     "from": "ask-matt",
+     "to": "to-tickets",
+     "label": "invokes",
+     "when": ""
+    },
+    {
+     "from": "ask-matt",
+     "to": "triage",
+     "label": "invokes",
+     "when": ""
+    },
+    {
+     "from": "ask-matt",
+     "to": "wait-what",
+     "label": "invokes",
+     "when": ""
+    },
+    {
+     "from": "ask-matt",
+     "to": "wayfinder",
+     "label": "invokes",
+     "when": ""
+    },
+    {
+     "from": "ask-matt",
+     "to": "wizard",
+     "label": "invokes",
+     "when": ""
+    },
+    {
+     "from": "ask-matt",
+     "to": "writing-for-agents",
+     "label": "invokes",
+     "when": ""
+    }
+   ]
+  },
+  {
+   "id": "bughunter",
+   "parent": "main-flow",
+   "title": "/bughunter",
+   "nodeIds": [
+    "bughunter",
+    "code-review",
+    "diagnosing-bugs"
+   ],
+   "edges": [
+    {
+     "from": "bughunter",
+     "to": "code-review",
+     "label": "invokes",
+     "when": ""
+    },
+    {
+     "from": "bughunter",
+     "to": "diagnosing-bugs",
+     "label": "invokes",
+     "when": ""
+    }
+   ]
+  },
+  {
+   "id": "check-premise",
+   "parent": "main-flow",
+   "title": "/check-premise",
+   "nodeIds": [
+    "check-premise",
+    "domain-modeling",
+    "to-spec",
+    "to-tickets"
+   ],
+   "edges": [
+    {
+     "from": "check-premise",
+     "to": "domain-modeling",
+     "label": "invokes",
+     "when": ""
+    },
+    {
+     "from": "check-premise",
+     "to": "to-spec",
+     "label": "invokes",
+     "when": ""
+    },
+    {
+     "from": "check-premise",
+     "to": "to-tickets",
+     "label": "invokes",
+     "when": ""
+    }
+   ]
+  },
+  {
+   "id": "code-review",
+   "parent": "main-flow",
+   "title": "/code-review",
+   "nodeIds": [
+    "code-review",
+    "setup-matt-pocock-skills"
+   ],
+   "edges": [
+    {
+     "from": "code-review",
+     "to": "setup-matt-pocock-skills",
+     "label": "invokes",
+     "when": ""
+    }
+   ]
+  },
+  {
+   "id": "diagnosing-bugs",
+   "parent": "main-flow",
+   "title": "/diagnosing-bugs",
+   "nodeIds": [
+    "diagnosing-bugs",
+    "bughunter",
+    "script:hitl-loop.template.sh"
+   ],
+   "edges": [
+    {
+     "from": "diagnosing-bugs",
+     "to": "bughunter",
+     "label": "invokes",
+     "when": ""
+    },
+    {
+     "from": "diagnosing-bugs",
+     "to": "script:hitl-loop.template.sh",
+     "label": "runs",
+     "when": ""
+    }
+   ]
+  },
+  {
+   "id": "dream",
+   "parent": "main-flow",
+   "title": "/dream",
+   "nodeIds": [
+    "dream",
+    "dream:run"
+   ],
+   "edges": [
+    {
+     "from": "dream",
+     "to": "dream:run",
+     "label": "verb",
+     "when": ""
+    }
+   ]
+  },
+  {
+   "id": "implement-spec",
+   "parent": "main-flow",
+   "title": "/implement-spec",
+   "nodeIds": [
+    "implement-spec",
+    "code-review",
+    "setup-matt-pocock-skills",
+    "tdd"
+   ],
+   "edges": [
+    {
+     "from": "implement-spec",
+     "to": "code-review",
+     "label": "invokes",
+     "when": ""
+    },
+    {
+     "from": "implement-spec",
+     "to": "setup-matt-pocock-skills",
+     "label": "invokes",
+     "when": ""
+    },
+    {
+     "from": "implement-spec",
+     "to": "tdd",
+     "label": "invokes",
+     "when": ""
+    }
+   ]
+  },
+  {
+   "id": "improve-codebase-architecture",
+   "parent": "main-flow",
+   "title": "/improve-codebase-architecture",
+   "nodeIds": [
+    "improve-codebase-architecture",
+    "codebase-design"
+   ],
+   "edges": [
+    {
+     "from": "improve-codebase-architecture",
+     "to": "codebase-design",
+     "label": "invokes",
+     "when": ""
+    }
+   ]
+  },
+  {
+   "id": "retrocorrect",
+   "parent": "main-flow",
+   "title": "/retrocorrect",
+   "nodeIds": [
+    "retrocorrect",
+    "code-review",
+    "implement",
+    "writing-for-agents"
+   ],
+   "edges": [
+    {
+     "from": "retrocorrect",
+     "to": "code-review",
+     "label": "invokes",
+     "when": ""
+    },
+    {
+     "from": "retrocorrect",
+     "to": "implement",
+     "label": "invokes",
+     "when": ""
+    },
+    {
+     "from": "retrocorrect",
+     "to": "writing-for-agents",
+     "label": "invokes",
+     "when": ""
+    }
+   ]
+  },
+  {
+   "id": "setup-matt-pocock-skills",
+   "parent": "main-flow",
+   "title": "/setup-matt-pocock-skills",
+   "nodeIds": [
+    "setup-matt-pocock-skills",
+    "to-spec",
+    "to-tickets",
+    "triage"
+   ],
+   "edges": [
+    {
+     "from": "setup-matt-pocock-skills",
+     "to": "to-spec",
+     "label": "invokes",
+     "when": ""
+    },
+    {
+     "from": "setup-matt-pocock-skills",
+     "to": "to-tickets",
+     "label": "invokes",
+     "when": ""
+    },
+    {
+     "from": "setup-matt-pocock-skills",
+     "to": "triage",
+     "label": "invokes",
+     "when": ""
+    }
+   ]
+  },
+  {
+   "id": "tdd",
+   "parent": "main-flow",
+   "title": "/tdd",
+   "nodeIds": [
+    "tdd",
+    "code-review"
+   ],
+   "edges": [
+    {
+     "from": "tdd",
+     "to": "code-review",
+     "label": "invokes",
+     "when": ""
+    }
+   ]
+  },
+  {
+   "id": "to-spec",
+   "parent": "main-flow",
+   "title": "/to-spec",
+   "nodeIds": [
+    "to-spec",
+    "setup-matt-pocock-skills"
+   ],
+   "edges": [
+    {
+     "from": "to-spec",
+     "to": "setup-matt-pocock-skills",
+     "label": "invokes",
+     "when": ""
+    }
+   ]
+  },
+  {
+   "id": "to-tickets",
+   "parent": "main-flow",
+   "title": "/to-tickets",
+   "nodeIds": [
+    "to-tickets",
+    "implement-spec",
+    "setup-matt-pocock-skills"
+   ],
+   "edges": [
+    {
+     "from": "to-tickets",
+     "to": "implement-spec",
+     "label": "invokes",
+     "when": ""
+    },
+    {
+     "from": "to-tickets",
+     "to": "setup-matt-pocock-skills",
+     "label": "invokes",
+     "when": ""
+    }
+   ]
+  },
+  {
+   "id": "triage",
+   "parent": "main-flow",
+   "title": "/triage",
+   "nodeIds": [
+    "triage",
+    "setup-matt-pocock-skills"
+   ],
+   "edges": [
+    {
+     "from": "triage",
+     "to": "setup-matt-pocock-skills",
+     "label": "invokes",
+     "when": ""
+    }
+   ]
+  },
+  {
+   "id": "visual",
+   "parent": "main-flow",
+   "title": "/visual",
+   "nodeIds": [
+    "visual",
+    "visual:recap",
+    "visual:plan",
+    "visual:map",
+    "script:visual.py"
+   ],
+   "edges": [
+    {
+     "from": "visual",
+     "to": "visual:recap",
+     "label": "verb",
+     "when": ""
+    },
+    {
+     "from": "visual",
+     "to": "visual:plan",
+     "label": "verb",
+     "when": ""
+    },
+    {
+     "from": "visual",
+     "to": "visual:map",
+     "label": "verb",
+     "when": ""
+    },
+    {
+     "from": "visual",
+     "to": "script:visual.py",
+     "label": "runs",
+     "when": ""
+    }
+   ]
+  },
+  {
+   "id": "wayfinder",
+   "parent": "main-flow",
+   "title": "/wayfinder",
+   "nodeIds": [
+    "wayfinder",
+    "grilling",
+    "prototype",
+    "research",
+    "setup-matt-pocock-skills"
+   ],
+   "edges": [
+    {
+     "from": "wayfinder",
+     "to": "grilling",
+     "label": "invokes",
+     "when": ""
+    },
+    {
+     "from": "wayfinder",
+     "to": "prototype",
+     "label": "invokes",
+     "when": ""
+    },
+    {
+     "from": "wayfinder",
+     "to": "research",
+     "label": "invokes",
+     "when": ""
+    },
+    {
+     "from": "wayfinder",
+     "to": "setup-matt-pocock-skills",
+     "label": "invokes",
+     "when": ""
+    }
+   ]
+  }
+ ],
+ "root": "main-flow",
+ "meta": {
+  "project": "2027 Commission Lab"
+ }
+}
